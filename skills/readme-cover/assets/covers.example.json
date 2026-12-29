@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "readme-cover",
+      "ink": "#1F4D36",
+      "ink_name": "Forest green",
+      "accent": "#A3262E",
+      "accent_name": "Crimson",
+      "subject": "A heavy cast-iron etching press seen in three-quarter view, with a large spoked hand wheel and two thick rollers. A single long sheet of blank paper is being pulled out from between the rollers and curls gently toward the lower right. The spoked hand wheel is crimson; the press and the paper are forest green.",
+      "versions": {
+        "en": {
+          "kicker": "Covers for open source",
+          "title": ["README", "Cover"],
+          "tagline": "Two inks.\nOne good idea.",
+          "footer": "Metaphor / Print / Typeset"
+        },
+        "zh": {
+          "kicker": "开源项目封面",
+          "title": ["README", "Cover"],
+          "tagline": "两种油墨，\n一个好比喻。",
+          "footer": "Metaphor / Print / Typeset"
+        }
+      }
+    }
+  ]
+}

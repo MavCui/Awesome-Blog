@@ -27,8 +27,11 @@ ALL_SKILLS=(
   blogkit-assets topic-brief research-evidence collaborative-outline
   technical-blog-writing wechat-zhihu-longform fact-checker code-verifier
   editor-polish-zh editor-polish-en seo-geo-optimizer preflight-gatekeeper
-  article-refresh-decay
+  article-refresh-decay readme-cover
 )
+
+# Skills that never use the shared assets, so copy mode leaves them as they are.
+STANDALONE_SKILLS=(readme-cover)
 
 usage() {
   cat <<'EOF'
@@ -109,6 +112,10 @@ for skill in "${ONLY[@]}"; do
   mkdir -p "$dst"
   # skill's own files first
   cp -R "$src/." "$dst/"
+  if [[ " ${STANDALONE_SKILLS[*]} " == *" $skill "* ]]; then
+    echo "COPY  $skill (standalone) -> $dst"
+    continue
+  fi
   # bundle shared assets inside the skill folder
   for d in "${SHARED_DIRS[@]}"; do
     mkdir -p "$dst/$d"
@@ -130,7 +137,7 @@ Notes:
   - Restart / reload your host so it rescans the skills directory.
   - Chinese-name entry points: 英文技术博客=tech-blog-en,
     中文社区文章=dev-post-zh, 行业深研报告=deep-research-report,
-    协作研究写作=content-research-writer.
+    协作研究写作=content-research-writer, README 封面=readme-cover.
   - The kit produces LOCAL drafts only; uploading to any platform is always
     done manually by you. No login, cookie or auto-publish tooling is included.
 EOF

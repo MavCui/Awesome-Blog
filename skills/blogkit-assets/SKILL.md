@@ -22,6 +22,7 @@ metadata:
 | 中文社区文章 | `dev-post-zh` | 中文社区/公众号/知乎长文栈 | 是 |
 | 行业深研报告 | `deep-research-report` | 科技/金融/产业深研与市场测算栈 | 是 |
 | 协作研究写作 | `content-research-writer` | 协作式研究/列纲/钩子/逐节反馈横向技能（Apache-2.0，© ComposioHQ，经适配） | 是 |
+| README 封面 | `readme-cover` | 仓库封面与 2:1 文章头图，不在写作流水线内 | 是 |
 
 共享子技能（被各栈引用）：`topic-brief`、`research-evidence`、`collaborative-outline`、
 `technical-blog-writing`、`wechat-zhihu-longform`、`fact-checker`、`code-verifier`、
@@ -34,7 +35,8 @@ metadata:
 2. 中文技术社区/公众号/知乎长文 → `dev-post-zh`；
 3. 行业研究/市场测算/Deep Research → `deep-research-report`；
 4. 用户只要“陪我一起研究+列纲+逐节改、保留我的风格” → `content-research-writer`；
-5. 任务跨类型时，由对应主栈在内部调用共享子技能与横向技能。
+5. 仓库封面、主页横幅、2:1 文章头图 → `readme-cover`；
+6. 任务跨类型时，由对应主栈在内部调用共享子技能与横向技能。
 
 ## 统一阶段契约（十个阶段）
 
@@ -65,7 +67,8 @@ flowchart TD
   `platform-adaptation.md`、`refresh-and-decay.md`
 - 模板：`../../templates/`（brief、task_spec、source/claims/market 三个 CSV、outline、rubric）
 - 清单：`../../checklists/preflight_checklist.md`、`factcheck_checklist.md`
-- 离线脚本（Python 标准库，不联网、不调模型）：`../../scripts/`
+- 离线脚本（Python 标准库，不联网、不调模型）：`../../scripts/`；`readme-cover` 自带的排版脚本例外，
+  依赖 Pillow 与 Playwright，首次排中文时会下载字体
 - 安装：`../../scripts/install.sh`
 
 ## 边界

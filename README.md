@@ -18,7 +18,7 @@
 > **English abstract.** Awesome-Blog is an open **Agent Skills** kit for producing
 > in-depth technical blog posts (English / Chinese) and evidence-auditable industry
 > research reports. It ships 4 independently installable entry stacks and 13 shared
-> supporting skills, plus offline Python-stdlib scripts that validate frontmatter,
+> supporting skills, a standalone README-cover skill, plus offline Python-stdlib scripts that validate frontmatter,
 > evidence ledgers, claim-to-source citations, TAM/SAM/SOM math and a pre-delivery
 > quality gate. Every pipeline stage has a blocking quality gate; unverified numbers
 > become `[需补：…]` placeholders instead of being invented, and code is actually run.
@@ -38,6 +38,12 @@
 | **中文社区文章** | `dev-post-zh` | 中文开发者社区文章、公众号深度文、知乎长文 | `bash scripts/install.sh dev-post-zh` |
 | **行业深研报告** | `deep-research-report` | 科技 / 金融行业研究与产业深度研报（含 TAM/SAM/SOM 双路径测算、证据台账、反证尝试） | `bash scripts/install.sh deep-research-report` |
 | **协作研究写作** | `content-research-writer` | 研究取证、协作列纲、钩子打磨、逐节反馈、保留作者声音；可被上面两个写作栈调用 | `bash scripts/install.sh content-research-writer` |
+
+文章写完，还可以给仓库配一张封面：
+
+| 中文名 | slug | 适用场景 | 一键安装命令 |
+| --- | --- | --- | --- |
+| **README 封面** | `readme-cover` | 仓库封面、个人主页横幅、2:1 文章头图，支持中英双版和批量成套制作 | `bash scripts/install.sh readme-cover` |
 
 > 想一次装齐：`bash scripts/install.sh --all`。
 
@@ -292,6 +298,25 @@ Options:
 另有一个**索引/编排契约**技能 [`blogkit-assets`](./skills/blogkit-assets/SKILL.md)
 （非必装入口），描述套件全貌、中文名路由与共享资产地图。
 
+### README 封面（独立技能）
+
+<p align="center">
+  <img src="./skills/readme-cover/assets/example-cover.webp" alt="用 readme-cover 制作的示例封面：绿色版画机，手轮是深红色" width="100%">
+</p>
+
+[`readme-cover`](./skills/readme-cover/SKILL.md) 给每个项目找一个实物隐喻，画成双色版画。生图模型只画插画，
+标题由脚本用真实字体排版，所以文字不会拼错，中英文版也能共用一张底图。本仓库顶部的封面用的就是同一套做法。
+
+- 附 [23 个项目的隐喻与配色实例](./skills/readme-cover/references/metaphors.md)。
+- 需要宿主有生图工具，并安装依赖：`pip install pillow playwright && playwright install chromium`。
+- 首次排中文时会下载约 41 MB 的思源字体，并校验 SHA-256。
+
+安装后这样说：
+
+```text
+用「README 封面」给这个仓库做一张封面，中英文各一版。
+```
+
 ### 共享资产
 
 - **规范 [`references/`](./references/)**：[质量门总则](./references/quality-gates.md)、
@@ -314,11 +339,12 @@ Options:
 
 ```text
 Awesome-Blog/
-├── assets/                 # 封面图（cover-banner.png / cover-16x9.png）
+├── assets/                 # 封面图（README 使用 readme-cover-zh.webp）
 ├── checklists/             # 事实核查与 preflight 清单
 ├── references/             # 质量门 / 证据台账 / 平台适配 / 衰减规范
 ├── scripts/                # 离线校验脚本 + install.sh + tests/
-├── skills/                 # 4 个入口 + 12 个共享子技能 + 1 个编排索引
+├── skills/                 # 4 个入口 + 12 个共享子技能 + 1 个编排索引 + 1 个封面技能
+│   ├── readme-cover/              # 独立技能，自带脚本、字体与参考图
 │   └── content-research-writer/   # Apache-2.0，目录内自带 LICENSE 与 references/
 ├── templates/              # brief / task_spec / 三个 CSV / outline / rubric
 ├── ATTRIBUTION.md          # 设计来源、许可证清单与致谢
@@ -386,6 +412,7 @@ LICENSE）外，**未复制任何第三方代码、原文或示例文本**，工
 - `skills/content-research-writer/` 是基于 ComposioHQ/awesome-claude-skills
   **Apache License 2.0** 内容的适配副本，沿用该目录下的
   [LICENSE](./skills/content-research-writer/LICENSE)；修改点见其 SKILL.md 顶部声明。
+- `skills/readme-cover/assets/fonts/` 内的字体沿用各自的 **SIL Open Font License 1.1**，许可文本在同一目录。
 - 你检索得到的外部网页 / 报告 / 数据，著作权与许可归原权利人所有，请在证据台账中
   记录来源并合法合规引用。
 
@@ -415,7 +442,8 @@ A：不是。分数与 SEO/GEO 结论都是**本地内部启发式检查**，只
 **Q：脚本会联网或调用模型吗？**
 A：不会。`scripts/` 下的校验 / 测算脚本全部只用 Python 标准库、离线运行；
 检索动作由宿主自身联网能力、你自配的研究工具或手工检索完成，其产出仍要进来源
-登记册接受核查，不享受“免检”。
+登记册接受核查，不享受“免检”。唯一的例外是独立技能 `readme-cover`：它的排版脚本依赖 Pillow 和
+Playwright，首次排中文时会下载字体；插画由宿主的生图工具生成。
 
 **Q：能保证文章里的数字都对吗？**
 A：套件不替你创造事实，而是强制“每个数字有来源或复算、关键事实有独立印证、

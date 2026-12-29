@@ -52,14 +52,23 @@
   但 GitHub API 识别为 Apache-2.0，存在许可矛盾。本套件**未使用其任何代码或文案**；
   仅在文档中将其列为“用户可自行部署的可选外部研究后端”之一，并提示该许可矛盾。
 
-## 四、商标与第三方内容
+## 四、随附字体与图片（`skills/readme-cover/`）
+
+| 字体 | 许可 | 分发方式 |
+| --- | --- | --- |
+| Bodoni Moda、Cormorant Garamond Italic、IBM Plex Mono | SIL OFL 1.1 | 随仓库分发，未修改字体内容，许可文本在 `skills/readme-cover/assets/fonts/` |
+| 思源宋体 SC、思源黑体 SC | SIL OFL 1.1 | 不随本仓库分发，首次使用时从 [Blog-Color-Skill](https://github.com/MavCui/Blog-Color-Skill) 下载 |
+
+`style-reference.jpg` 与 `example-cover.webp` 中的插画由 AI 生成。
+
+## 五、商标与第三方内容
 
 - Claude Code、Cursor、Codex、GitHub、知乎、微信公众号、CSDN、掘金等名称均为各自权利人的商标/产品名，
   本套件与上述主体无隶属、授权或背书关系。
 - 使用者检索得到的外部网页、报告、数据，其著作权与许可归原权利人所有；本套件要求在证据台账中
   记录来源与使用边界，由使用者合法合规地引用。
 
-## 五、免责声明
+## 六、免责声明
 
 本套件中的评分（百分制 rubric）与 SEO/GEO 检查结论均为**本地、内部的启发式质量检查**，
 用于帮助发现写作与工程质量问题，**不构成对搜索引擎排名、引用流量或任何商业结果的承诺或保证**；
