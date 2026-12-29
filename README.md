@@ -143,7 +143,7 @@ BLOCKED / NEEDS-HUMAN**，BLOCKED 一律禁止流向下一阶段。详见
 ## 安装（三种宿主）
 
 ```bash
-git clone https://github.com/ZhanlinCui/Awesome-Blog.git
+git clone https://github.com/MavCui/Awesome-Blog.git
 cd Awesome-Blog
 ```
 
