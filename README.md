@@ -1,7 +1,5 @@
-![cover](assets/cover-banner.png)
-
 <p align="center">
-  <img src="assets/cover-16x9.png" alt="Awesome-Blog · 写 Blog 全能 Agent Skills Kit" width="720">
+  <img src="./assets/readme-cover-zh.webp" alt="Awesome-Blog：钢笔在田野里犁出字行" width="100%">
 </p>
 
 <h1 align="center">Awesome-Blog · 写 Blog 全能 Agent Skills Kit</h1>
