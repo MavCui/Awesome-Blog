@@ -2,23 +2,20 @@
   <img src="./assets/readme-cover-zh.webp" alt="Awesome-Blog：钢笔在田野里犁出字行" width="100%">
 </p>
 
-<h1 align="center">Awesome-Blog · 写 Blog 全能 Agent Skills Kit</h1>
+# Awesome-Blog
+
+**给 AI 写作配一位不好说话的编辑：数字要有来源，代码要跑过，过不了关就不交稿。**
+
+模型写得快，错得也快。它会补一个没人测过的数字，会把同一篇通稿的三次转载当成三个来源，也会贴上一段从没运行过的代码。Awesome-Blog 是一套 Agent Skills，把这些毛病挡在成稿之前。
 
 <p align="center">
-  <b>研究可审计、数字有来源、代码真跑过 —— 一套止于本地成稿的技术写作 / 深度研究 Agent Skills。</b>
-</p>
-
-<p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Agent%20Skills-compatible-success" alt="Agent Skills compatible">
-  <img src="https://img.shields.io/badge/hosts-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-orange" alt="Hosts: Claude Code · Cursor · Codex">
-  <img src="https://img.shields.io/badge/offline%20scripts-Python%20stdlib-lightgrey" alt="Offline scripts: Python stdlib">
+  <img src="./assets/figure-proof-zh.svg" alt="一页带红笔批注的稿子：90 秒没有来源，要写成需补；翻一倍只有一个来源；C001 和 S001 是内部编号，要删掉" width="100%">
 </p>
 
 > **English abstract.** Awesome-Blog is an open **Agent Skills** kit for producing
 > in-depth technical blog posts (English / Chinese) and evidence-auditable industry
-> research reports. It ships 4 independently installable entry stacks and 13 shared
-> supporting skills, a standalone README-cover skill, plus offline Python-stdlib scripts that validate frontmatter,
+> research reports. It ships 4 independently installable entry stacks, 12 shared
+> supporting skills and an index skill, a standalone README-cover skill, plus offline Python-stdlib scripts that validate frontmatter,
 > evidence ledgers, claim-to-source citations, TAM/SAM/SOM math and a pre-delivery
 > quality gate. Every pipeline stage has a blocking quality gate; unverified numbers
 > become `[需补：…]` placeholders instead of being invented, and code is actually run.
@@ -26,125 +23,99 @@
 > AI-citation results are promised**. The kit produces **local Markdown/HTML only**: it
 > contains no platform login, cookie handling or auto-publishing; you publish manually.
 
----
+## 选一个开始
 
-## ⚡ 30 秒选技能
-
-四个**可独立安装**的主技能，按写作目标选一个即可：
-
-| 中文名 | slug | 适用场景 | 一键安装命令 |
-| --- | --- | --- | --- |
-| **英文技术博客** | `tech-blog-en` | 英文技术深度博客 / 开发者技术文章（教程、原理 deep dive、benchmark、postmortem、工程实践） | `bash scripts/install.sh tech-blog-en` |
-| **中文社区文章** | `dev-post-zh` | 中文开发者社区文章、公众号深度文、知乎长文 | `bash scripts/install.sh dev-post-zh` |
-| **行业深研报告** | `deep-research-report` | 科技 / 金融行业研究与产业深度研报（含 TAM/SAM/SOM 双路径测算、证据台账、反证尝试） | `bash scripts/install.sh deep-research-report` |
-| **协作研究写作** | `content-research-writer` | 研究取证、协作列纲、钩子打磨、逐节反馈、保留作者声音；可被上面两个写作栈调用 | `bash scripts/install.sh content-research-writer` |
-
-文章写完，还可以给仓库配一张封面：
-
-| 中文名 | slug | 适用场景 | 一键安装命令 |
-| --- | --- | --- | --- |
-| **README 封面** | `readme-cover` | 仓库封面、个人主页横幅、2:1 文章头图，支持中英双版和批量成套制作 | `bash scripts/install.sh readme-cover` |
-
-> 想一次装齐：`bash scripts/install.sh --all`。
-
-### 手动安装（不跑脚本）
-
-把对应技能文件夹复制到宿主的 skills 目录即可，例如：
+| 你要写 | 装这个 | 它最看重 |
+|---|---|---|
+| 英文技术博客 | [`tech-blog-en`](skills/tech-blog-en/SKILL.md) | 命令实际运行，性能数字能复现 |
+| 公众号、知乎、社区长文 | [`dev-post-zh`](skills/dev-post-zh/SKILL.md) | 作者自己的经历，去掉 AI 腔 |
+| 行业研究报告 | [`deep-research-report`](skills/deep-research-report/SKILL.md) | 证据台账、反证、两条路径对账 |
+| 和 AI 一起慢慢写 | [`content-research-writer`](skills/content-research-writer/SKILL.md) | 逐节反馈，保留你的声音 |
 
 ```bash
-# Claude Code
-cp -R skills/tech-blog-en ~/.claude/skills/
-# Cursor
-cp -R skills/dev-post-zh   ~/.cursor/skills/
-# Codex
-cp -R skills/deep-research-report ~/.codex/skills/
+git clone https://github.com/MavCui/Awesome-Blog.git
+cd Awesome-Blog
+bash scripts/install.sh tech-blog-en     # 换成你要的名字，--all 全部安装
 ```
 
-> 注意：主栈会引用套件根目录的共享资产（`references/`、`templates/`、
-> `checklists/`、`scripts/`）。手动复制单技能时，建议用安装脚本（默认 `copy`
-> 模式会把共享资产一并打包进技能文件夹），或直接 `--mode link` 软链整个 clone。
+重启 Claude Code，然后说：
 
----
-
-## 目录
-
-- [一句话价值主张](#一句话价值主张)
-- [能力矩阵](#能力矩阵)
-- [架构与流水线](#架构与流水线)
-- [安装（三种宿主）](#安装三种宿主)
-- [5 分钟快速开始](#5-分钟快速开始)
-- [三个端到端工作流示例](#三个端到端工作流示例)
-- [技能逐个介绍](#技能逐个介绍)
-- [质量与事实核查承诺](#质量与事实核查承诺)
-- [设计来源与致谢](#设计来源与致谢)
-- [许可证](#许可证)
-- [FAQ](#faq)
-
----
-
-## 一句话价值主张
-
-**把“会写字的 AI”变成“对证据负责的写作搭档”**：先访谈再动笔，先取证再成文，
-代码真跑、数字有源、主张可追溯、反证有记录；阶段不过门就不许往下走，最终只把
-**本地 Markdown/HTML 成稿**交给你，发布动作永远由你本人手动完成。
-
----
-
-## 能力矩阵
-
-场景 × 技能：✅ 主栈覆盖　🔧 由共享子技能在流程中承担　🔗 可调用横向技能
-
-| 写作场景 | 英文技术博客 `tech-blog-en` | 中文社区文章 `dev-post-zh` | 行业深研报告 `deep-research-report` | 协作研究写作 `content-research-writer` |
-| --- | :---: | :---: | :---: | :---: |
-| 英文教程 / 原理 / benchmark / postmortem | ✅ | — | — | 🔗 |
-| 中文公众号 / 知乎 / 社区长文 | — | ✅ | — | 🔗 |
-| 行业研究 / 产业链 / 竞争格局 | — | — | ✅ | 🔗 |
-| TAM/SAM/SOM 市场测算与情景敏感性 | — | — | ✅ | — |
-| 选题访谈 + 多标题候选 | 🔧 | 🔧 | 🔧 | 🔗 |
-| 多源取证 / 证据台账 / 反证 | 🔧 | 🔧 | 🔧 | 🔗 |
-| 协作列纲（钩子/张力/论点/结尾） | 🔧 | 🔧 | 🔧 | ✅ |
-| 代码实跑校验 | 🔧 | 🔧 | — | — |
-| 事实核查 / claim-source 审计 | 🔧 | 🔧 | 🔧 | — |
-| 中英文去 AI 味编辑润色 | 🔧 | 🔧 | 🔧 | ✅ |
-| SEO/GEO 卫生检查（内部启发式） | 🔧 | 🔧 | 🔧 | — |
-| 发布前门 preflight + rubric | 🔧 | 🔧 | 🔧 | — |
-| 旧文衰减盘点与更新 | 🔧 | 🔧 | 🔧 | — |
-
----
-
-## 架构与流水线
-
-套件采用「**主编排栈 + 专项子技能 + 离线确定性脚本**」分层：四个入口栈编排流水线，
-子技能负责单一职责，脚本只做离线、可复现的机械校验（不联网、不调模型）。
-
-```mermaid
-flowchart TD
-    A[研究取证<br/>research-evidence] --> B[大纲<br/>collaborative-outline]
-    B --> C[成文<br/>technical-blog-writing / wechat-zhihu-longform]
-    C --> D[技术核验<br/>code-verifier]
-    D --> E[事实核查<br/>fact-checker + 离线脚本]
-    E --> F[编辑润色<br/>editor-polish-zh / en]
-    F --> G[SEO/GEO 卫生<br/>seo-geo-optimizer · 内部启发式]
-    G --> H[发布前门<br/>preflight-gatekeeper]
-    H --> I[(本地 Markdown/HTML 成稿<br/>由作者手动发布)]
-    I -.旧文衰减盘点.-> J[旧文更新<br/>article-refresh-decay]
-    J -.重过质量门.-> E
-
-    K[选题简报<br/>topic-brief] -.冻结 brief.-> A
-    L[协作研究写作<br/>content-research-writer] -.访谈/列纲/逐节反馈.-> B
-    L -.保留作者声音.-> F
+```text
+用「英文技术博客」帮我写一篇：我们如何把 CI 构建时间从 12 分钟降到 90 秒。先别写正文，先问我问题。
 ```
 
-**统一阶段契约（十阶段，每阶段都有输入 / 输出契约与质量门）**：
-`0 选题访谈 → 1 研究取证 → 2 追问澄清/口径锁定 → 3 骨架协作 → 4 分段写作 →
-5 事实核查 → 6 技术校验 → 7 编辑润色 → 8 SEO/GEO 卫生 → 9 preflight 发布前门 →
-10 本地交付`，另加可选的“旧文更新”。门结论四档：**PASS / PASS-WITH-NITS /
-BLOCKED / NEEDS-HUMAN**，BLOCKED 一律禁止流向下一阶段。详见
-[`references/quality-gates.md`](./references/quality-gates.md)。
+## 十个阶段，每段都有门
 
----
+```text
+选题访谈 → 研究取证 → 口径锁定 → 骨架协作 → 分段写作
+→ 事实核查 → 技术校验 → 编辑润色 → SEO/GEO 卫生 → 发布前检查 → 本地交付
+```
 
-## 安装（三种宿主）
+每道门只有四种结论：
+
+| 结论 | 意思 |
+|---|---|
+| `PASS` | 往下走 |
+| `PASS-WITH-NITS` | 往下走，小问题记下来 |
+| `BLOCKED` | 停在这里，修好再来 |
+| `NEEDS-HUMAN` | 机器判断不了，由你决定 |
+
+完整规则见[质量门总则](./references/quality-gates.md)。
+
+## 门是真的会关上的
+
+检查脚本只用 Python 标准库，不联网，也不调用模型。下面是它对仓库里一份问题稿的部分输出：
+
+```text
+$ python3 scripts/preflight.py --draft scripts/tests/fixtures/draft_dirty.md
+
+BLOCK L5: internal research ID leaked into deliverable: 'C001'
+BLOCK L1: unresolved placeholder: '[CITATION NEEDED]'
+BLOCK L9: platform automation/login/credential content (forbidden): 'auto-publish'
+BLOCK missing local image/link target: missing.png
+...
+9 blocker(s), 3 warning(s)
+```
+
+研究台账也会受检。来源只有一个，却标成“已验证”的关键主张，会被要求降级：
+
+```text
+ERROR claims C999: critical claim marked verified with 1 independent source;
+      downgrade to single_source/contested or add evidence
+```
+
+脚本能查出编号、占位符、缺图和台账漏洞，但判断不了一句话是真是假。稿子里带数字的句子，它会提醒你逐条核对。
+
+## 它不做什么
+
+- **不替你发布。** 产物只有本地 Markdown 和 HTML，没有平台登录，也不碰 Cookie。
+- **不承诺流量。** 评分和 SEO/GEO 检查只用来改稿，不预测排名，也不预测 AI 是否引用。
+- **不替你负责。** 它能减少编造和口径错误，事实的最终责任仍在作者。
+- **不提供投资、法律或税务建议。** 市场测算脚本只对你给的假设做算术。
+
+## 顺便做一张封面
+
+<p align="center">
+  <img src="./skills/readme-cover/assets/example-cover.webp" alt="用 readme-cover 制作的示例封面：绿色版画机，手轮是深红色" width="100%">
+</p>
+
+[`readme-cover`](./skills/readme-cover/SKILL.md) 给每个项目找一个实物隐喻，画成双色版画。生图模型只画插画，
+标题由脚本用真实字体排版，所以文字不会拼错，中英文版也能共用一张底图。本仓库顶部的封面用的就是同一套做法。
+
+- 附 [23 个项目的隐喻与配色实例](./skills/readme-cover/references/metaphors.md)。
+- 需要宿主有生图工具，并安装依赖：`pip install pillow playwright && playwright install chromium`。
+- 首次排中文时会下载约 41 MB 的思源字体，并校验 SHA-256。
+
+安装后这样说：
+
+```text
+用「README 封面」给这个仓库做一张封面，中英文各一版。
+```
+
+## 细读
+
+<details>
+<summary><b>安装选项：Claude Code、Cursor、Codex</b></summary>
 
 ```bash
 git clone https://github.com/MavCui/Awesome-Blog.git
@@ -180,9 +151,10 @@ Options:
 
 装完后重启 / reload 宿主，让它重新扫描 skills 目录。
 
----
+</details>
 
-## 5 分钟快速开始
+<details>
+<summary><b>五分钟走一遍</b></summary>
 
 1. **装一个栈**（以英文技术博客 + Claude Code 为例）：
    ```bash
@@ -206,9 +178,10 @@ Options:
 > 想先单独体验“协作研究 + 列纲 + 逐节反馈”：`bash scripts/install.sh content-research-writer`，
 > 然后说“用**协作研究写作**帮我写一篇关于 X 的文章，先别动笔，先问我问题”。
 
----
+</details>
 
-## 三个端到端工作流示例
+<details>
+<summary><b>三个完整示例：英文博客、公众号长文、行业研报</b></summary>
 
 ### 示例 1 · 一篇英文技术 Blog（tech-blog-en）
 
@@ -265,11 +238,12 @@ Options:
 6. preflight 0 阻断并**剥离 S0xx/C0xx 内部 ID 与审计标签**，交付
    `deliverables/report-final.md`。报告不构成投资 / 法律 / 税务建议。
 
----
+</details>
 
-## 技能逐个介绍
+<details>
+<summary><b>全部 18 个技能</b></summary>
 
-### 四个可独立安装的入口
+**四个入口**
 
 | 技能 | 许可证 | 职责 |
 | --- | --- | --- |
@@ -278,7 +252,7 @@ Options:
 | [`deep-research-report`](./skills/deep-research-report/SKILL.md) | MIT | 科技 / 金融 / 产业深研栈，证据双台账、反证、TAM/SAM/SOM 双路径对账。 |
 | [`content-research-writer`](./skills/content-research-writer/SKILL.md) | **Apache-2.0**（© ComposioHQ，经适配） | 横向协作技能：研究、列纲、钩子、逐节反馈，保留作者声音；可被三个栈调用。 |
 
-### 12 个共享子技能（被各栈引用）
+**12 个共享子技能**
 
 | 技能 | 一句话职责 |
 | --- | --- |
@@ -298,28 +272,14 @@ Options:
 另有一个**索引/编排契约**技能 [`blogkit-assets`](./skills/blogkit-assets/SKILL.md)
 （非必装入口），描述套件全貌、中文名路由与共享资产地图。
 
-### README 封面（独立技能）
+另有独立技能 [`readme-cover`](./skills/readme-cover/SKILL.md)。
 
-<p align="center">
-  <img src="./skills/readme-cover/assets/example-cover.webp" alt="用 readme-cover 制作的示例封面：绿色版画机，手轮是深红色" width="100%">
-</p>
+</details>
 
-[`readme-cover`](./skills/readme-cover/SKILL.md) 给每个项目找一个实物隐喻，画成双色版画。生图模型只画插画，
-标题由脚本用真实字体排版，所以文字不会拼错，中英文版也能共用一张底图。本仓库顶部的封面用的就是同一套做法。
+<details>
+<summary><b>规范、模板、清单与脚本</b></summary>
 
-- 附 [23 个项目的隐喻与配色实例](./skills/readme-cover/references/metaphors.md)。
-- 需要宿主有生图工具，并安装依赖：`pip install pillow playwright && playwright install chromium`。
-- 首次排中文时会下载约 41 MB 的思源字体，并校验 SHA-256。
-
-安装后这样说：
-
-```text
-用「README 封面」给这个仓库做一张封面，中英文各一版。
-```
-
-### 共享资产
-
-- **规范 [`references/`](./references/)**：[质量门总则](./references/quality-gates.md)、
+**规范 [`references/`](./references/)**：[质量门总则](./references/quality-gates.md)、
   [证据台账规范](./references/evidence-ledger-spec.md)、
   [平台内容适配（仅本地排版）](./references/platform-adaptation.md)、
   [旧文更新与衰减](./references/refresh-and-decay.md)。
@@ -335,90 +295,10 @@ Options:
   - `check_local_links.py`：Markdown 相对链接 / 图片是否存在；
   - `install.sh`：多宿主安装；`tests/`：9 组功能测试与 good/bad fixtures。
 
-### 目录结构
+</details>
 
-```text
-Awesome-Blog/
-├── assets/                 # 封面图（README 使用 readme-cover-zh.webp）
-├── checklists/             # 事实核查与 preflight 清单
-├── references/             # 质量门 / 证据台账 / 平台适配 / 衰减规范
-├── scripts/                # 离线校验脚本 + install.sh + tests/
-├── skills/                 # 4 个入口 + 12 个共享子技能 + 1 个编排索引 + 1 个封面技能
-│   ├── readme-cover/              # 独立技能，自带脚本、字体与参考图
-│   └── content-research-writer/   # Apache-2.0，目录内自带 LICENSE 与 references/
-├── templates/              # brief / task_spec / 三个 CSV / outline / rubric
-├── ATTRIBUTION.md          # 设计来源、许可证清单与致谢
-├── NOTICE.md               # 许可与免责声明
-├── LICENSE                 # MIT（套件原创内容）
-└── README.md
-```
-
----
-
-## 质量与事实核查承诺
-
-- **阶段不过门，产物不向下游流动**。每阶段有可阻断（BLOCKED）的质量门；
-  机器判不了的走 NEEDS-HUMAN，由作者显式决策。
-- **数字锁定**：没有来源的具体数字一律写成 `[需补：数字及来源]`，绝不编造；
-  代码 / 命令 / API 名 / 参数 / 版本号是受保护文本，润色不得擅改。
-- **代码真跑过**：代码块在隔离环境实际运行并记录环境、命令、输出、退出码；
-  无法运行必须显式标注“未经运行验证”及原因，不能假装已验证。
-- **证据可审计**：关键事实要求独立印证（沿原始生产者回溯，聚合转载不算第二来源），
-  关键主张主动做反证尝试；争议数字以区间呈现。
-- **评分为内部启发式，不构成效果承诺**：任何百分制 rubric 分数、分级意见或
-  SEO/GEO 检查结论，都只是**本地内部**用于发现问题、改稿前后对比与放行裁决的
-  启发式检查，**不构成对搜索引擎排名、推荐 / 引用流量或任何商业结果的承诺或保证**。
-  `market_sizing.py` 仅对你自己提供的假设做确定性算术核算，**不构成投资、法律、
-  税务或监管建议**。
-- **只生产本地成稿，发布一律手动**：套件产物只有本地 Markdown/HTML。
-  套件**不含**任何平台登录、Cookie / 凭据处理、模拟登录或自动发布能力，
-  preflight 甚至会把这类实现内容当作**阻断项**拦截。是否、何时、发布到哪个平台，
-  全部由你本人手动完成。
-
-### 自检（本仓库随附）
-
-```bash
-python3 scripts/validate_frontmatter.py      # 所有 SKILL.md frontmatter 合法
-python3 scripts/check_local_links.py         # 仓库 Markdown 相对路径全部存在
-python3 scripts/tests/run_all_tests.py       # 9 组功能测试
-```
-
----
-
-## 设计来源与致谢
-
-本套件原创内容以 MIT 发布；设计过程中参考了多个开源项目的**流程思路与结构约定**，
-除 `content-research-writer`（Apache-2.0，© ComposioHQ，经适配并在目录内附
-LICENSE）外，**未复制任何第三方代码、原文或示例文本**，工作流描述均为原创重写。
-
-完整清单（含许可证、借鉴点、仅作灵感参考的限制性许可项目与明确排除项）见
-[**ATTRIBUTION.md**](./ATTRIBUTION.md) 与 [**NOTICE.md**](./NOTICE.md)。许可处理原则：
-
-- **MIT / Apache 等宽松许可项目**：在 ATTRIBUTION 中署名致谢，借鉴其架构 / 流程
-  思路，文案与脚本均原创；`content-research-writer` 作为 Apache-2.0 适配副本，
-  保留其自带 LICENSE 与版权声明。
-- **CC BY-NC(-SA) / CC BY 等限制性许可项目**：**仅阅读其公开结构以理解产品形态**，
-  没有复制任何句子、段落、模板或示例，相关技能全部文字原创撰写。
-- **第三方商标**：Claude Code、Cursor、Codex、GitHub、知乎、微信公众号、CSDN、
-  掘金等为各自权利人商标，本套件与其无隶属、授权或背书关系。
-
----
-
-## 许可证
-
-- 本套件**全部原创内容**（除特别标注外的 SKILL.md、references/、templates/、
-  checklists/、scripts/）以 **[MIT License](./LICENSE)** 发布，
-  Copyright © 2026 ZhanlinCui。
-- `skills/content-research-writer/` 是基于 ComposioHQ/awesome-claude-skills
-  **Apache License 2.0** 内容的适配副本，沿用该目录下的
-  [LICENSE](./skills/content-research-writer/LICENSE)；修改点见其 SKILL.md 顶部声明。
-- `skills/readme-cover/assets/fonts/` 内的字体沿用各自的 **SIL Open Font License 1.1**，许可文本在同一目录。
-- 你检索得到的外部网页 / 报告 / 数据，著作权与许可归原权利人所有，请在证据台账中
-  记录来源并合法合规引用。
-
----
-
-## FAQ
+<details>
+<summary><b>常见问题</b></summary>
 
 **Q：装好之后怎么触发技能？**
 A：重启宿主让它扫描 skills 目录，然后用自然语言提需求即可。中文名和 slug 都能路由：
@@ -456,3 +336,42 @@ A：可以。用默认 `copy` 模式安装得到的是自包含文件夹（共�
 **Q：旧文章还能维护吗？**
 A：能。用 `article-refresh-decay` 做数据 / 版本 / 政策 / 格局 / 链接 / 结论六类
 衰减盘点，变化项重新取证、重过质量门，并在文首“更新说明”诚实披露修正。
+
+</details>
+
+改动仓库后，请运行自检：
+
+```bash
+python3 scripts/validate_frontmatter.py
+python3 scripts/check_local_links.py
+python3 scripts/tests/run_all_tests.py
+```
+
+## 设计来源与致谢
+
+本套件原创内容以 MIT 发布；设计过程中参考了多个开源项目的**流程思路与结构约定**，
+除 `content-research-writer`（Apache-2.0，© ComposioHQ，经适配并在目录内附
+LICENSE）外，**未复制任何第三方代码、原文或示例文本**，工作流描述均为原创重写。
+
+完整清单（含许可证、借鉴点、仅作灵感参考的限制性许可项目与明确排除项）见
+[**ATTRIBUTION.md**](./ATTRIBUTION.md) 与 [**NOTICE.md**](./NOTICE.md)。许可处理原则：
+
+- **MIT / Apache 等宽松许可项目**：在 ATTRIBUTION 中署名致谢，借鉴其架构 / 流程
+  思路，文案与脚本均原创；`content-research-writer` 作为 Apache-2.0 适配副本，
+  保留其自带 LICENSE 与版权声明。
+- **CC BY-NC(-SA) / CC BY 等限制性许可项目**：**仅阅读其公开结构以理解产品形态**，
+  没有复制任何句子、段落、模板或示例，相关技能全部文字原创撰写。
+- **第三方商标**：Claude Code、Cursor、Codex、GitHub、知乎、微信公众号、CSDN、
+  掘金等为各自权利人商标，本套件与其无隶属、授权或背书关系。
+
+## 许可证
+
+本套件**全部原创内容**（除特别标注外的 SKILL.md、references/、templates/、
+  checklists/、scripts/）以 **[MIT License](./LICENSE)** 发布，
+  Copyright © 2026 ZhanlinCui。
+- `skills/content-research-writer/` 是基于 ComposioHQ/awesome-claude-skills
+  **Apache License 2.0** 内容的适配副本，沿用该目录下的
+  [LICENSE](./skills/content-research-writer/LICENSE)；修改点见其 SKILL.md 顶部声明。
+- `skills/readme-cover/assets/fonts/` 内的字体沿用各自的 **SIL Open Font License 1.1**，许可文本在同一目录。
+- 你检索得到的外部网页 / 报告 / 数据，著作权与许可归原权利人所有，请在证据台账中
+  记录来源并合法合规引用。
